@@ -1,44 +1,71 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# PatientCore Management System
+
+A full-stack patient management system featuring a modern UI, a robust .NET backend, and an event-driven email notification system powered by Azure.
+
+## Project Structure
+
+- **PatientApi**: .NET 10 Web API built with C# and Entity Framework Core. Handles CRUD operations and publishes events to Azure Queue Storage.
+- **PatientFunction**: Azure Function (isolated worker) that listens to the `patient-created` queue and simulates sending welcome emails.
+- **PatientUI**: Next.js 16 frontend styled with Tailwind CSS, featuring a responsive, premium dashboard.
+
+## Key Features
+
+- **Full CRUD Registry**: Manage patients with Name, Age, Gender, and Email.
+- **Event-Driven Architecture**: Uses Azure Queue Storage for asynchronous email notifications.
+- **Modern Dashboard**: 
+  - Real-time registry updates.
+  - Interactive modal-based forms.
+  - Toast notifications for user feedback.
+  - Fallback mechanisms for offline API states.
+- **Database**: SQL Server integration with automatic EF Core migrations.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- .NET 10 SDK
+- Node.js (v18+)
+- Azure Functions Core Tools (for local testing)
+- SQL Server
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Installation & Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Backend (API)**
+   ```bash
+   cd PatientApi
+   dotnet restore
+   dotnet ef database update
+   dotnet run
+   ```
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+2. **Azure Function**
+   ```bash
+   cd PatientFunction
+   func start
+   ```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+3. **Frontend (UI)**
+   ```bash
+   cd PatientUI
+   npm install
+   npm run dev
+   ```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Architecture Overview
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The system follows a microservices-lite pattern where the API remains decoupled from the notification logic. When a patient registers, the API commits the record to SQL Server and pushes a lightweight JSON payload to an Azure Queue. The Azure Function independently consumes this message, allowing the system to scale and remain resilient.
 
-## Learn More
+## SMTP Configuration (Email)
 
-To learn more about Next.js, take a look at the following resources:
+To receive real emails in your inbox, update the following values in `PatientFunction/local.settings.json`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- `SMTP_HOST`: Your SMTP server (e.g., `smtp.gmail.com`)
+- `SMTP_PORT`: Usually `587`
+- `SMTP_USER`: Your email address
+- `SMTP_PASS`: Your email app password (for Gmail, use App Passwords)
+- `SMTP_FROM`: The email address to show in the "From" field
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If not configured, the system will fallback to logging the email content in the Azure Function console.
 
-## Deploy on Vercel
+---
+*Assignment Submission - Patient Management System*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
-=======
-# crest_assignment
->>>>>>> a1c2b698eb6b631eeaec449ccbab51d1e08f23a0
